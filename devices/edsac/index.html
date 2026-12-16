@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="dev.pageTitle">EDSAC</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/device.css">
+  <link rel="stylesheet" href="edsac.css">
+</head>
+<body class="device-page">
+  <header class="topbar">
+    <a class="back" href="../../index.html" data-keep-lang data-i18n="nav.back">← All devices</a>
+    <div class="titles">
+      <h1 data-i18n="dev.title">EDSAC</h1>
+      <p data-i18n="dev.subtitle"></p>
+    </div>
+    <div class="actions">
+      <button id="btnHistory" class="btn" type="button" data-i18n="btn.history"></button>
+      <button id="btnFull" class="btn" type="button"></button>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label">
+        <button type="button" data-lang-btn="en">EN</button>
+        <button type="button" data-lang-btn="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="device-main">
+    <section class="machine-stage">
+      <div id="machine" class="stage-svg-host"></div>
+      <div class="ed-modes">
+        <span data-i18n="ed.mode.label"></span>
+        <div class="ed-seg" role="group" data-i18n-aria="ed.mode.label">
+          <button type="button" class="active" aria-pressed="true" data-mode="auto" data-i18n="ed.mode.auto"></button>
+          <button type="button" aria-pressed="false" data-mode="dec" data-i18n="ed.mode.dec"></button>
+          <button type="button" aria-pressed="false" data-mode="bin" data-i18n="ed.mode.bin"></button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="hint.manual"></p>
+    </section>
+
+    <section class="panels ed-panels">
+      <div class="panel controls">
+        <h2 data-i18n="section.controls"></h2>
+        <div class="op-tabs ed-tabs" id="progTabs" role="tablist"></div>
+        <p class="op-hint" id="progHint"></p>
+        <div class="ed-inputs" id="inputs"></div>
+        <p class="error" id="inputErr" hidden></p>
+        <p class="ed-note" id="editedNote" data-i18n="ed.editedNote" hidden></p>
+        <div class="row">
+          <button id="btnRun" class="btn primary" type="button" data-i18n="btn.run"></button>
+          <button id="btnStep" class="btn" type="button" data-i18n="btn.step"></button>
+          <button id="btnCont" class="btn" type="button" data-i18n="btn.cont"></button>
+        </div>
+        <div class="row">
+          <button id="btnPause" class="btn" type="button" disabled></button>
+          <button id="btnNext" class="btn" type="button" disabled data-i18n="btn.next"></button>
+          <button id="btnStop" class="btn" type="button" disabled data-i18n="btn.stop"></button>
+        </div>
+        <label class="row check"><input type="checkbox" id="chkStep"> <span data-i18n="stepmode.label"></span></label>
+        <label class="row speed"><span data-i18n="speed.label"></span>
+          <input type="range" id="speed" min="0" max="4" step="1" value="1">
+          <span id="speedVal" class="speed-val"></span>
+        </label>
+      </div>
+
+      <div class="panel ed-listing-panel">
+        <h2 data-i18n="section.listing"></h2>
+        <textarea id="listing" class="ed-listing" rows="17" spellcheck="false" autocomplete="off" data-i18n-aria="section.listing"></textarea>
+        <ul class="error ed-errs" id="asmErr" hidden></ul>
+        <div class="row">
+          <button id="btnLoad" class="btn primary" type="button" data-i18n="btn.load"></button>
+          <button id="btnRestore" class="btn" type="button" data-i18n="btn.restore"></button>
+        </div>
+        <details class="ed-codes">
+          <summary data-i18n="ed.codes.title"></summary>
+          <div data-i18n-html="ed.codes.body"></div>
+        </details>
+        <h3 class="ed-h3" data-i18n="ed.word.title"></h3>
+        <div class="ed-word">
+          <label><span data-i18n="ed.word.addr"></span><input id="wAddr" inputmode="numeric" autocomplete="off" value="0"></label>
+          <label class="grow"><span data-i18n="ed.word.val"></span><input id="wVal" autocomplete="off" spellcheck="false"></label>
+          <button id="btnSetWord" class="btn" type="button" data-i18n="btn.setWord"></button>
+        </div>
+        <p class="ed-winfo" id="wInfo"></p>
+        <div class="ed-word">
+          <label><span data-i18n="ed.word.sct"></span><input id="sctIn" inputmode="numeric" autocomplete="off" value="0"></label>
+          <button id="btnSetSct" class="btn" type="button" data-i18n="btn.setSct"></button>
+        </div>
+        <p class="error" id="wErr" hidden></p>
+      </div>
+
+      <div class="panel results">
+        <h2 data-i18n="section.result"></h2>
+        <div class="ed-readouts">
+          <div class="readout"><span class="lbl" data-i18n="res.sct"></span><output id="outSct" class="big"></output></div>
+          <div class="readout"><span class="lbl" data-i18n="res.count"></span><output id="outCount" class="big"></output></div>
+        </div>
+        <div class="readout"><span class="lbl" data-i18n="res.order"></span><output id="outOrder" class="mid ed-mono"></output></div>
+        <div class="readout"><span class="lbl" data-i18n="res.acc"></span><output id="outAcc" class="mid ed-mono"></output></div>
+        <div class="readout"><span class="lbl" data-i18n="res.r"></span><output id="outR" class="mid ed-mono"></output></div>
+        <div class="readout"><span class="lbl" data-i18n="res.print"></span><output id="outPrint" class="mid ed-mono"></output></div>
+        <div class="readout"><span class="lbl" data-i18n="res.expected"></span><output id="outExpected" class="ed-exp"></output></div>
+        <p id="outStatus" class="status"></p>
+      </div>
+
+      <div class="panel log">
+        <div class="log-head">
+          <h2 data-i18n="section.log"></h2>
+          <button id="btnClearLog" class="btn small" type="button" data-i18n="btn.clearLog"></button>
+        </div>
+        <ol id="log" class="log-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="historyDlg">
+    <div class="dlg-head">
+      <h2 data-i18n="hist.title"></h2>
+      <button class="btn small" type="button" id="btnCloseHist" data-i18n="btn.close"></button>
+    </div>
+    <div class="dlg-body history">
+      <figure id="histFig">
+        <img src="../../Images/EDSAC.jpg" alt="" onerror="document.getElementById('histFig').hidden=true">
+        <figcaption><span data-i18n="hist.caption"></span><br><small class="credit" data-i18n-html="photo.edsac.credit"></small></figcaption>
+      </figure>
+      <div data-i18n-html="hist.body"></div>
+    </div>
+  </dialog>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/common-strings.js"></script>
+  <script src="../../assets/js/ui.js"></script>
+  <script src="strings.js"></script>
+  <script src="quiz.js"></script>
+  <script src="machine.js"></script>
+  <script src="app.js"></script>
+  <script src="../../assets/js/quiz.js"></script>
+</body>
+</html>

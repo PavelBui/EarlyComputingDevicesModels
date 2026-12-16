@@ -1,0 +1,187 @@
+/* Odhner arithmometer page strings. */
+I18N.add({
+  en: {
+    'dev.pageTitle': 'Odhner arithmometer — Models of Early Computing Devices',
+    'dev.title': 'Odhner arithmometer',
+    'dev.subtitle': 'Pinwheel calculating machine, W. T. Odhner, St Petersburg, 1873–1890',
+    'hint.manual': 'Try it by hand: drag the levers to set a number, turn the crank with + or −, shift the carriage with the arrows, clear the registers with the wing nuts at the ends of the carriage.',
+    'section.controls': 'Calculation', 'section.result': 'Registers and result', 'section.log': 'Operation log',
+    'op.add': 'Add', 'op.sub': 'Subtract', 'op.mul': 'Multiply', 'op.div': 'Divide',
+    'op.hint.add': 'Set the first number on the levers and turn the crank forward once; then set the second number and turn forward again.',
+    'op.hint.sub': 'Put the first number into the result register with a forward turn, set the second number and turn the crank backward.',
+    'op.hint.mul': 'Set the multiplicand. For each digit of the multiplier, shift the carriage to its place and turn the crank forward that many times. The counter shows the multiplier.',
+    'op.hint.div': 'Put the dividend into the result register, set the divisor and subtract it at each carriage position until the bell rings; one forward turn undoes the extra subtraction. The quotient appears in the counter.',
+    'lbl.a.add': 'First addend', 'lbl.b.add': 'Second addend',
+    'lbl.a.sub': 'Minuend', 'lbl.b.sub': 'Subtrahend',
+    'lbl.a.mul': 'Multiplicand (≤ 9 digits)', 'lbl.b.mul': 'Multiplier (≤ 8 digits)',
+    'lbl.a.div': 'Dividend (≤ 9 digits)', 'lbl.b.div': 'Divisor',
+    'btn.run': 'Calculate', 'btn.example': 'Example', 'btn.clear': 'Clear the machine',
+    'btn.pause': 'Pause', 'btn.resume': 'Resume', 'btn.next': 'Next step ▶', 'btn.stop': 'Stop', 'btn.clearLog': 'Clear log',
+    'stepmode.label': 'Step by step (one crank turn per click)',
+    'speed.label': 'Speed',
+    'speed.0': 'Slow', 'speed.1': 'Normal', 'speed.2': 'Fast', 'speed.3': 'Very fast', 'speed.4': 'Instant',
+    'res.levers': 'Set on the levers', 'res.pos': 'Carriage position', 'res.posVal': '{p} (× {m})',
+    'res.result': 'Result register (13 digits)', 'res.counter': 'Revolution counter (8 digits)',
+    'res.quot': 'Quotient (counter)', 'res.rem': 'Remainder (result register)',
+    'res.expected': 'Calculator check', 'res.none': '—', 'res.divExp': '{q}, remainder {r}',
+    'status.match': '✓ The arithmometer agrees with the calculator.',
+    'status.mismatch': '✗ The result differs from the calculator.',
+    'status.negative': 'The bell rang: the answer {v} is negative. The register shows its ten’s complement (10¹³ − |answer|), just like the real machine.',
+    'status.stopped': 'The calculation was stopped.',
+    'status.running': 'Calculating…', 'status.waiting': 'Waiting: press “Next step”.', 'status.paused': 'Paused.',
+    'err.range': 'Enter whole numbers of up to 9 digits.',
+    'err.mulB': 'The multiplier may have up to 8 digits: the revolution counter has 8 digits.',
+    'err.mulBig': 'The product would not fit into the 13-digit result register.',
+    'err.div0': 'Division by zero is impossible: the bell would never ring.',
+    'err.divBig': 'The quotient would not fit into the 8-digit revolution counter.',
+    'log.empty': 'The log is empty. Press “Calculate”, or work the machine by hand.',
+    'log.stopped': 'Stopped by the user.',
+    'log.done': 'Done.',
+
+    'od.place.0': 'units', 'od.place.1': 'tens', 'od.place.2': 'hundreds', 'od.place.3': 'thousands',
+    'od.place.4': 'ten thousands', 'od.place.5': 'hundred thousands', 'od.place.6': 'millions', 'od.place.7': 'ten millions',
+    'od.place.8': 'hundred millions', 'od.place.9': 'billions', 'od.place.10': 'ten billions', 'od.place.11': 'hundred billions', 'od.place.12': 'trillions',
+    'od.title.add': '{a} + {b}', 'od.title.sub': '{a} − {b}', 'od.title.mul': '{a} × {b}', 'od.title.div': '{a} ÷ {b}',
+    'od.clearAll': 'Clear the machine: levers, result register and counter to zero, carriage to position 0.',
+    'od.set': 'Set the levers to {n}.',
+    'od.turn.plus': 'Crank forward (+) at position {p}: result {r}, counter {c}.',
+    'od.turn.minus': 'Crank backward (−) at position {p}: result {r}, counter {c}.',
+    'od.bell': '🔔 The bell rings: the result register passed through zero.',
+    'od.shift': 'Shift the carriage to position {p}: the levers now act on the result × {m}.',
+    'od.mul.digit': 'Multiplier digit {d} ({place}): {d} forward turns.',
+    'od.mul.zero': 'Multiplier digit 0 ({place}): no turns.',
+    'od.mul.back': 'Return the carriage to position 0.',
+    'od.div.load': 'The dividend is now in the result register.',
+    'od.clearC': 'Clear the revolution counter (left wing nut).',
+    'od.clearR': 'Clear the result register (right wing nut).',
+    'od.clearL': 'Set all levers to zero.',
+    'od.div.pos': 'Position {p} (divisor × {m}): subtract until the bell rings.',
+    'od.div.restore': 'One forward turn restores the result. Quotient digit ({place}): {q}.',
+    'od.div.done': 'Quotient {q} is in the counter, remainder {r} is in the result register.',
+    'od.sub.neg': 'The answer {v} is negative: the machine shows its complement.',
+    'od.m.lever': 'Lever of the {place} set to {d}; the levers show {n}.',
+    'od.m.shift': 'Carriage shifted to position {p} (× {m}).',
+
+    'od.svg.levers': 'Setting levers (pinwheels)',
+    'od.svg.counter': 'Revolution counter',
+    'od.svg.result': 'Result register',
+    'od.svg.crank': '+ forward · − backward',
+    'od.svg.bell': 'Bell',
+    'od.svg.clearLevers': 'Levers to zero',
+    'od.svg.plus': 'Turn the crank forward: add',
+    'od.svg.minus': 'Turn the crank backward: subtract',
+    'od.svg.left': 'Shift the carriage one place left (position − 1)',
+    'od.svg.right': 'Shift the carriage one place right (position + 1)',
+    'od.svg.clearC': 'Clear the revolution counter',
+    'od.svg.clearR': 'Clear the result register',
+    'od.svg.pos': 'Carriage: {p}',
+
+    'hist.title': 'The Odhner arithmometer',
+    'hist.caption': 'An Original-Odhner arithmometer: a later Swedish machine built to Odhner’s design.',
+    'hist.credit': '',
+    'hist.body':
+      '<h3>The inventor</h3>' +
+      '<p>Willgodt Theophil Odhner (1845–1905) was a Swedish engineer who worked in St Petersburg. While repairing a Thomas arithmometer (a stepped-drum machine of 1820) he decided that a calculator could be made much smaller and simpler. In 1873 he built his first pinwheel machine, patented the design in several countries in 1878–1879, and from 1890 produced the arithmometer in his own St Petersburg workshop.</p>' +
+      '<h3>The pinwheel</h3>' +
+      '<p>Each setting lever turns a cam that pushes out between 0 and 9 teeth (pins) from the edge of a thin wheel. One turn of the crank rotates all the wheels together, and each wheel advances its result digit by as many steps as it has pins out. A tens-carry lever adds one to the next digit when a digit passes from 9 to 0. Turning the crank backwards subtracts.</p>' +
+      '<ul>' +
+      '<li>The carriage slides one place at a time, so the set number can be added as units, tens, hundreds… This is how multiplication becomes a few turns per digit.</li>' +
+      '<li>The revolution counter counts the turns, so it shows the multiplier, or the quotient in division.</li>' +
+      '<li>A bell warns the operator when the result passes through zero: the sign that one subtraction too many was made.</li>' +
+      '</ul>' +
+      '<h3>A machine for millions</h3>' +
+      '<p>The pinwheel design was compact, reliable and cheap, and it was copied and licensed widely: Brunsviga in Germany, Facit and Original-Odhner in Sweden. In the USSR its descendant, the Felix arithmometer, was mass-produced from 1929 to the 1970s and stood on the desks of accountants, engineers and students. Mechanical calculators of this kind did most of the world’s office arithmetic until electronic calculators replaced them in the 1970s.</p>'
+  },
+  ru: {
+    'dev.pageTitle': 'Арифмометр Однера — модели ранних вычислительных устройств',
+    'dev.title': 'Арифмометр Однера',
+    'dev.subtitle': 'Арифмометр с колесом Однера, В. Т. Однер, Санкт-Петербург, 1873–1890',
+    'hint.manual': 'Попробуйте вручную: тяните рычажки, чтобы набрать число, крутите ручку кнопками + и −, сдвигайте каретку стрелками, обнуляйте счётчики барашками на концах каретки.',
+    'section.controls': 'Вычисление', 'section.result': 'Счётчики и результат', 'section.log': 'Журнал операций',
+    'op.add': 'Сложение', 'op.sub': 'Вычитание', 'op.mul': 'Умножение', 'op.div': 'Деление',
+    'op.hint.add': 'Наберите первое число рычажками и сделайте один оборот ручки вперёд; затем наберите второе число и снова поверните вперёд.',
+    'op.hint.sub': 'Перенесите первое число в счётчик результата оборотом вперёд, наберите второе число и поверните ручку назад.',
+    'op.hint.mul': 'Наберите множимое. Для каждой цифры множителя сдвиньте каретку в её разряд и поверните ручку вперёд столько раз, какова цифра. Счётчик оборотов покажет множитель.',
+    'op.hint.div': 'Перенесите делимое в счётчик результата, наберите делитель и в каждом положении каретки вычитайте его, пока не зазвенит звонок; один оборот вперёд отменяет лишнее вычитание. Частное появится в счётчике оборотов.',
+    'lbl.a.add': 'Первое слагаемое', 'lbl.b.add': 'Второе слагаемое',
+    'lbl.a.sub': 'Уменьшаемое', 'lbl.b.sub': 'Вычитаемое',
+    'lbl.a.mul': 'Множимое (≤ 9 цифр)', 'lbl.b.mul': 'Множитель (≤ 8 цифр)',
+    'lbl.a.div': 'Делимое (≤ 9 цифр)', 'lbl.b.div': 'Делитель',
+    'btn.run': 'Вычислить', 'btn.example': 'Пример', 'btn.clear': 'Обнулить машину',
+    'btn.pause': 'Пауза', 'btn.resume': 'Продолжить', 'btn.next': 'Следующий шаг ▶', 'btn.stop': 'Стоп', 'btn.clearLog': 'Очистить журнал',
+    'stepmode.label': 'По шагам (один оборот ручки за щелчок)',
+    'speed.label': 'Скорость',
+    'speed.0': 'Медленно', 'speed.1': 'Обычно', 'speed.2': 'Быстро', 'speed.3': 'Очень быстро', 'speed.4': 'Мгновенно',
+    'res.levers': 'Набрано рычажками', 'res.pos': 'Положение каретки', 'res.posVal': '{p} (× {m})',
+    'res.result': 'Счётчик результата (13 разрядов)', 'res.counter': 'Счётчик оборотов (8 разрядов)',
+    'res.quot': 'Частное (счётчик оборотов)', 'res.rem': 'Остаток (счётчик результата)',
+    'res.expected': 'Проверка калькулятором', 'res.none': '—', 'res.divExp': '{q}, остаток {r}',
+    'status.match': '✓ Арифмометр сошёлся с калькулятором.',
+    'status.mismatch': '✗ Результат отличается от калькулятора.',
+    'status.negative': 'Прозвенел звонок: ответ {v} отрицательный. Счётчик показывает его дополнение до 10¹³ (10¹³ − |ответ|), как и настоящая машина.',
+    'status.stopped': 'Вычисление остановлено.',
+    'status.running': 'Вычисляю…', 'status.waiting': 'Ожидание: нажмите «Следующий шаг».', 'status.paused': 'Пауза.',
+    'err.range': 'Введите целые числа длиной до 9 цифр.',
+    'err.mulB': 'Множитель может иметь не больше 8 цифр: в счётчике оборотов 8 разрядов.',
+    'err.mulBig': 'Произведение не поместится в 13-разрядный счётчик результата.',
+    'err.div0': 'Делить на ноль нельзя: звонок никогда не зазвенит.',
+    'err.divBig': 'Частное не поместится в 8-разрядный счётчик оборотов.',
+    'log.empty': 'Журнал пуст. Нажмите «Вычислить» или поработайте с машиной вручную.',
+    'log.stopped': 'Остановлено пользователем.',
+    'log.done': 'Готово.',
+
+    'od.place.0': 'единицы', 'od.place.1': 'десятки', 'od.place.2': 'сотни', 'od.place.3': 'тысячи',
+    'od.place.4': 'десятки тысяч', 'od.place.5': 'сотни тысяч', 'od.place.6': 'миллионы', 'od.place.7': 'десятки миллионов',
+    'od.place.8': 'сотни миллионов', 'od.place.9': 'миллиарды', 'od.place.10': 'десятки миллиардов', 'od.place.11': 'сотни миллиардов', 'od.place.12': 'триллионы',
+    'od.title.add': '{a} + {b}', 'od.title.sub': '{a} − {b}', 'od.title.mul': '{a} × {b}', 'od.title.div': '{a} ÷ {b}',
+    'od.clearAll': 'Обнуляем машину: рычажки, счётчик результата и счётчик оборотов — в ноль, каретку — в положение 0.',
+    'od.set': 'Набираем рычажками {n}.',
+    'od.turn.plus': 'Оборот вперёд (+) в положении {p}: результат {r}, обороты {c}.',
+    'od.turn.minus': 'Оборот назад (−) в положении {p}: результат {r}, обороты {c}.',
+    'od.bell': '🔔 Звонок: счётчик результата перешёл через ноль.',
+    'od.shift': 'Сдвигаем каретку в положение {p}: рычажки теперь действуют на результат × {m}.',
+    'od.mul.digit': 'Цифра множителя {d} ({place}): {d} оборотов вперёд.',
+    'od.mul.zero': 'Цифра множителя 0 ({place}): оборотов нет.',
+    'od.mul.back': 'Возвращаем каретку в положение 0.',
+    'od.div.load': 'Делимое теперь в счётчике результата.',
+    'od.clearC': 'Обнуляем счётчик оборотов (левый барашек).',
+    'od.clearR': 'Обнуляем счётчик результата (правый барашек).',
+    'od.clearL': 'Ставим все рычажки на ноль.',
+    'od.div.pos': 'Положение {p} (делитель × {m}): вычитаем, пока не зазвенит звонок.',
+    'od.div.restore': 'Один оборот вперёд восстанавливает результат. Цифра частного ({place}): {q}.',
+    'od.div.done': 'Частное {q} — в счётчике оборотов, остаток {r} — в счётчике результата.',
+    'od.sub.neg': 'Ответ {v} отрицательный: машина показывает его дополнение.',
+    'od.m.lever': 'Рычажок разряда «{place}» поставлен на {d}; набрано {n}.',
+    'od.m.shift': 'Каретка сдвинута в положение {p} (× {m}).',
+
+    'od.svg.levers': 'Установочные рычажки (колёса Однера)',
+    'od.svg.counter': 'Счётчик оборотов',
+    'od.svg.result': 'Счётчик результата',
+    'od.svg.crank': '+ вперёд · − назад',
+    'od.svg.bell': 'Звонок',
+    'od.svg.clearLevers': 'Рычажки на ноль',
+    'od.svg.plus': 'Поворот ручки вперёд: сложить',
+    'od.svg.minus': 'Поворот ручки назад: вычесть',
+    'od.svg.left': 'Сдвинуть каретку на разряд влево (положение − 1)',
+    'od.svg.right': 'Сдвинуть каретку на разряд вправо (положение + 1)',
+    'od.svg.clearC': 'Обнулить счётчик оборотов',
+    'od.svg.clearR': 'Обнулить счётчик результата',
+    'od.svg.pos': 'Каретка: {p}',
+
+    'hist.title': 'Арифмометр Однера',
+    'hist.caption': 'Арифмометр Original-Odhner — более поздняя шведская машина конструкции Однера.',
+    'hist.credit': '',
+    'hist.body':
+      '<h3>Изобретатель</h3>' +
+      '<p>Вильгодт Теофил Однер (1845–1905) — шведский инженер, работавший в Санкт-Петербурге. Ремонтируя арифмометр Томаса (машину со ступенчатыми валиками, 1820), он решил, что вычислительную машину можно сделать гораздо меньше и проще. В 1873 году он построил первую машину со своим колесом, в 1878–1879 годах запатентовал конструкцию в нескольких странах, а с 1890 года выпускал арифмометры в собственной петербургской мастерской.</p>' +
+      '<h3>Колесо Однера</h3>' +
+      '<p>Каждый установочный рычажок поворачивает кулачок, который выдвигает из края тонкого колеса от 0 до 9 зубьев (штифтов). Один оборот ручки поворачивает все колёса вместе, и каждое продвигает свою цифру результата на столько шагов, сколько у него выдвинуто зубьев. Механизм переноса добавляет единицу в следующий разряд, когда цифра переходит с 9 на 0. Поворот ручки назад вычитает.</p>' +
+      '<ul>' +
+      '<li>Каретка сдвигается на один разряд, поэтому набранное число можно прибавлять как единицы, десятки, сотни… Так умножение превращается в несколько оборотов на каждую цифру.</li>' +
+      '<li>Счётчик оборотов считает повороты ручки и поэтому показывает множитель, а при делении — частное.</li>' +
+      '<li>Звонок предупреждает, что результат перешёл через ноль: значит, сделано одно лишнее вычитание.</li>' +
+      '</ul>' +
+      '<h3>Машина миллионных тиражей</h3>' +
+      '<p>Конструкция Однера была компактной, надёжной и дешёвой, её широко копировали и лицензировали: Brunsviga в Германии, Facit и Original-Odhner в Швеции. В СССР её потомок — арифмометр «Феликс» — массово выпускался с 1929 года до 1970-х и стоял на столах бухгалтеров, инженеров и студентов. Такие механические машины выполняли бóльшую часть конторских вычислений в мире, пока в 1970-х их не вытеснили электронные калькуляторы.</p>'
+  }
+});

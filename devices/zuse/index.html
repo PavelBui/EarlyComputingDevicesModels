@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="dev.pageTitle">Zuse Z1–Z3</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/device.css">
+  <link rel="stylesheet" href="zuse.css">
+</head>
+<body class="device-page">
+  <header class="topbar">
+    <a class="back" href="../../index.html" data-keep-lang data-i18n="nav.back">← All devices</a>
+    <div class="titles">
+      <h1 data-i18n="dev.title">Zuse Z1–Z3</h1>
+      <p data-i18n="dev.subtitle"></p>
+    </div>
+    <div class="actions">
+      <button id="btnHistory" class="btn" type="button" data-i18n="btn.history"></button>
+      <button id="btnFull" class="btn" type="button"></button>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label">
+        <button type="button" data-lang-btn="en">EN</button>
+        <button type="button" data-lang-btn="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="device-main">
+    <section class="machine-stage">
+      <div id="machine" class="stage-svg-host"></div>
+      <p class="hint" data-i18n="hint.manual"></p>
+    </section>
+
+    <section class="panels">
+      <div class="panel controls">
+        <h2 data-i18n="section.controls"></h2>
+        <div class="op-tabs zu-tabs" role="tablist">
+          <button type="button" role="tab" data-prog="add"><span class="sym">a + b</span></button>
+          <button type="button" role="tab" data-prog="addmul"><span class="sym">(a + b) × c</span></button>
+          <button type="button" role="tab" data-prog="hyp"><span class="sym">√(a² + b²)</span></button>
+          <button type="button" role="tab" data-prog="poly"><span class="sym">p₂x² + p₁x + p₀</span></button>
+          <button type="button" role="tab" data-prog="div"><span class="sym">a ÷ b</span></button>
+        </div>
+        <p class="op-hint" id="progHint"></p>
+        <div class="zu-inputs" id="inputs"></div>
+        <p class="error" id="inputErr" hidden></p>
+        <ol class="zu-prog" id="progList"></ol>
+        <div class="row">
+          <button id="btnRun" class="btn primary" type="button" data-i18n="btn.run"></button>
+          <button id="btnExample" class="btn" type="button" data-i18n="btn.example"></button>
+          <button id="btnClear" class="btn" type="button" data-i18n="btn.clear"></button>
+        </div>
+        <div class="row">
+          <button id="btnPause" class="btn" type="button" disabled></button>
+          <button id="btnNext" class="btn" type="button" disabled data-i18n="btn.next"></button>
+          <button id="btnStop" class="btn" type="button" disabled data-i18n="btn.stop"></button>
+        </div>
+        <label class="row check"><input type="checkbox" id="chkStep"> <span data-i18n="stepmode.label"></span></label>
+        <label class="row speed"><span data-i18n="speed.label"></span>
+          <input type="range" id="speed" min="0" max="4" step="1" value="1">
+          <span id="speedVal" class="speed-val"></span>
+        </label>
+      </div>
+
+      <div class="panel results">
+        <h2 data-i18n="section.result"></h2>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.r1"></span>
+          <output id="outR1" class="mid"></output>
+          <output id="outR1bits" class="zu-bits"></output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.r2"></span>
+          <output id="outR2" class="mid"></output>
+          <output id="outR2bits" class="zu-bits"></output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.out"></span>
+          <output id="outResult" class="big">—</output>
+          <output id="outExact" class="zu-exact"></output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.expected"></span>
+          <output id="outExpected" class="mid">—</output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.relerr"></span>
+          <output id="outRelErr" class="mid">—</output>
+        </div>
+        <p id="outStatus" class="status"></p>
+        <div class="readout" style="margin-top:12px">
+          <span class="lbl" data-i18n="res.cell"></span>
+          <output id="outCell" class="mid"></output>
+          <output id="outCellBits" class="zu-bits"></output>
+        </div>
+      </div>
+
+      <div class="panel log">
+        <div class="log-head">
+          <h2 data-i18n="section.log"></h2>
+          <button id="btnClearLog" class="btn small" type="button" data-i18n="btn.clearLog"></button>
+        </div>
+        <ol id="log" class="log-list"></ol>
+      </div>
+    </section>
+
+    <section class="panel zu-conv">
+      <h2 data-i18n="section.conv"></h2>
+      <div class="zu-conv-grid">
+        <div>
+          <p class="op-hint" data-i18n="zu.conv.hint"></p>
+          <div class="zu-inputs">
+            <label><span data-i18n="zu.conv.input"></span><input id="convIn" autocomplete="off" value="0.1"></label>
+          </div>
+          <div class="row">
+            <button type="button" class="btn small" data-conv="0.1">0.1</button>
+            <button type="button" class="btn small" data-conv="1">1</button>
+            <button type="button" class="btn small" data-conv="-12.5">−12.5</button>
+            <button type="button" class="btn small" data-conv="3.14159265">π</button>
+            <button type="button" class="btn small" data-conv="1e-19">10⁻¹⁹</button>
+            <button type="button" class="btn small" data-conv="1e19">10¹⁹</button>
+          </div>
+          <p class="error" id="convErr" hidden></p>
+        </div>
+        <div>
+          <div class="zu-word" id="convWord"></div>
+          <table><tbody id="convTable"></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="historyDlg">
+    <div class="dlg-head">
+      <h2 data-i18n="hist.title"></h2>
+      <button class="btn small" type="button" id="btnCloseHist" data-i18n="btn.close"></button>
+    </div>
+    <div class="dlg-body history">
+      <figure id="histFig">
+        <img src="../../Images/Zuse_Z1_replica.webp" alt="" onerror="document.getElementById('histFig').hidden=true">
+        <figcaption><span data-i18n="hist.caption"></span><br><small class="credit" data-i18n-html="photo.zuse.credit"></small></figcaption>
+      </figure>
+      <div data-i18n-html="hist.body"></div>
+    </div>
+  </dialog>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/common-strings.js"></script>
+  <script src="../../assets/js/ui.js"></script>
+  <script src="strings.js"></script>
+  <script src="z3float.js"></script>
+  <script src="machine.js"></script>
+  <script src="app.js"></script>
+  <script src="quiz.js"></script>
+  <script src="../../assets/js/quiz.js"></script>
+</body>
+</html>

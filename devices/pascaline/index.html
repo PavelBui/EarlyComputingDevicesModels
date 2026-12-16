@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="pas.pageTitle">Pascaline</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="pascaline.css">
+</head>
+<body class="device-page">
+  <header class="topbar">
+    <a class="back" href="../../index.html" data-keep-lang data-i18n="nav.back">← All devices</a>
+    <div class="titles">
+      <h1 data-i18n="pas.title">Pascaline</h1>
+      <p data-i18n="pas.subtitle"></p>
+    </div>
+    <div class="actions">
+      <button id="btnHistory" class="btn" type="button" data-i18n="btn.history"></button>
+      <button id="btnFull" class="btn" type="button"></button>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label">
+        <button type="button" data-lang-btn="en">EN</button>
+        <button type="button" data-lang-btn="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="device-main">
+    <section class="machine-stage">
+      <div id="machine"></div>
+      <p class="hint" data-i18n="hint.manual"></p>
+    </section>
+
+    <section class="panels">
+      <!-- Calculation -->
+      <div class="panel controls">
+        <h2 data-i18n="section.controls"></h2>
+        <div class="op-tabs" role="tablist">
+          <button type="button" role="tab" data-op="add"><span class="sym">+</span><span data-i18n="op.add"></span></button>
+          <button type="button" role="tab" data-op="sub"><span class="sym">−</span><span data-i18n="op.sub"></span></button>
+          <button type="button" role="tab" data-op="mul"><span class="sym">×</span><span data-i18n="op.mul"></span></button>
+          <button type="button" role="tab" data-op="div"><span class="sym">÷</span><span data-i18n="op.div"></span></button>
+        </div>
+        <p class="op-hint" id="opHint"></p>
+        <div class="inputs">
+          <label class="num"><span id="lblA"></span><input id="inA" inputmode="numeric" autocomplete="off" maxlength="7" value="7856"></label>
+          <span class="op-sym" id="opSym">+</span>
+          <label class="num"><span id="lblB"></span><input id="inB" inputmode="numeric" autocomplete="off" maxlength="7" value="2397"></label>
+        </div>
+        <p class="error" id="inputErr" hidden></p>
+        <div class="row">
+          <button id="btnRun" class="btn primary" type="button" data-i18n="btn.run"></button>
+          <button id="btnExample" class="btn" type="button" data-i18n="btn.example"></button>
+          <button id="btnClear" class="btn" type="button" data-i18n="btn.clear"></button>
+        </div>
+        <div class="row">
+          <button id="btnPause" class="btn" type="button" disabled></button>
+          <button id="btnNext" class="btn" type="button" disabled data-i18n="btn.next"></button>
+          <button id="btnStop" class="btn" type="button" disabled data-i18n="btn.stop"></button>
+        </div>
+        <label class="row check"><input type="checkbox" id="chkStep"> <span data-i18n="stepmode.label"></span></label>
+        <label class="row speed"><span data-i18n="speed.label"></span>
+          <input type="range" id="speed" min="0" max="4" step="1" value="1">
+          <span id="speedVal" class="speed-val"></span>
+        </label>
+        <div class="row mode">
+          <span data-i18n="mode.label"></span>
+          <strong id="modeText"></strong>
+          <button id="btnMode" class="btn small" type="button" data-i18n="btn.toggleMode"></button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="panel results">
+        <h2 data-i18n="section.result"></h2>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.display"></span>
+          <output id="outDisplay" class="big">000 000</output>
+        </div>
+        <div class="readout" id="rowQuot" hidden>
+          <span class="lbl" data-i18n="res.quotient"></span>
+          <output id="outQuot" class="big"></output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.expected"></span>
+          <output id="outExpected" class="mid">—</output>
+        </div>
+        <p id="outStatus" class="status"></p>
+      </div>
+
+      <!-- Log -->
+      <div class="panel log">
+        <div class="log-head">
+          <h2 data-i18n="section.log"></h2>
+          <button id="btnClearLog" class="btn small" type="button" data-i18n="btn.clearLog"></button>
+        </div>
+        <ol id="log" class="log-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="historyDlg">
+    <div class="dlg-head">
+      <h2 data-i18n="hist.title"></h2>
+      <button class="btn small" type="button" id="btnCloseHist" data-i18n="btn.close"></button>
+    </div>
+    <div class="dlg-body history">
+      <figure>
+        <img src="../../Images/Pascaline.jpg" alt="Pascaline">
+        <figcaption><span data-i18n="hist.caption"></span><br><small class="credit" data-i18n-html="photo.pascaline.credit"></small></figcaption>
+      </figure>
+      <div data-i18n-html="hist.body"></div>
+    </div>
+  </dialog>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/common-strings.js"></script>
+  <script src="strings.js"></script>
+  <script src="machine.js"></script>
+  <script src="operations.js"></script>
+  <script src="app.js"></script>
+  <script src="quiz.js"></script>
+  <script src="../../assets/js/quiz.js"></script>
+</body>
+</html>

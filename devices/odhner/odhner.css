@@ -1,0 +1,60 @@
+.od-svg { filter: drop-shadow(0 8px 14px rgba(30, 30, 20, .35)); }
+.od-rail { fill: #5d5a52; }
+.od-body { fill: url(#od-body); stroke: #111712; stroke-width: 3; }
+.od-shaft { fill: url(#od-metal); stroke: #3a3f3b; }
+.od-plate { fill: url(#od-brass); stroke: #6d5420; stroke-width: 1.5; }
+.od-plate-big { font: 700 26px var(--serif); fill: #3b2a07; letter-spacing: .12em; }
+.od-plate-small { font: 700 12px var(--sans); fill: #3b2a07; letter-spacing: .22em; }
+.od-label { font: 600 15px var(--sans); fill: #e9e4cf; }
+.od-label.light { fill: #f3e7b4; font-size: 14px; }
+.od-label.dark { fill: #2c2a24; }
+.od-cover { fill: #26302a; stroke: #0f1511; stroke-width: 2; }
+.od-slot { fill: #0c100d; }
+.od-scale { font: 600 12px var(--sans); fill: #d9d3b8; }
+.od-lever { transition: transform var(--od-dur, 360ms) ease-out; }
+.od-lever-knob { fill: url(#od-brass); stroke: #5c4512; stroke-width: 1.5; }
+.od-lever-line { stroke: #5c4512; stroke-width: 2; }
+.od-hit { fill: transparent; cursor: ns-resize; }
+.od-mark { fill: #c9a94f; }
+.od-win { fill: #f7f3e6; stroke: #2b2a24; stroke-width: 1.5; }
+.od-digit { font: 700 30px var(--serif); fill: #1b1b17; font-variant-numeric: tabular-nums; }
+.od-digit.small { font-size: 22px; }
+.od-digit.set { font-size: 22px; }
+.od-digit.red { fill: #c0261b; }
+.od-digit.hl { text-decoration: underline; }
+.od-digit.carry { fill: #e07000; }
+.od-sep { fill: #2c2a24; }
+
+.od-carriage { transition: transform 300ms ease-in-out; }
+.od-car { fill: url(#od-metal); stroke: #4b504c; stroke-width: 2; }
+.od-wing path { fill: #3d4a42; stroke: #111712; stroke-width: 1.5; }
+.od-wing-hub { fill: #c9a94f; }
+.od-wing { cursor: pointer; }
+.od-wing:hover path { fill: #5b6c61; }
+
+.od-crank-disc { fill: #2c3630; stroke: #111712; stroke-width: 2; }
+.od-crank-arm { transform-box: view-box; transform-origin: 1060px 196px; }
+.od-crank-arm line { stroke: url(#od-metal); stroke: #c8ccc8; stroke-width: 12; stroke-linecap: round; }
+.od-crank-knob { fill: #1a1a17; stroke: #888; stroke-width: 2; }
+.od-crank-hub { fill: #c9a94f; }
+.od-arrow { fill: none; stroke: #c9a94f; stroke-width: 3; }
+
+.od-btn { cursor: pointer; }
+.od-btn circle, .od-btn rect { fill: #3d4a42; stroke: #c9a94f; stroke-width: 2; }
+.od-btn text { font: 700 24px var(--sans); fill: #f3e7b4; pointer-events: none; }
+.od-btn.wide text { font-size: 15px; }
+.od-btn.plus circle { fill: #2f5d3a; }
+.od-btn.minus circle { fill: #7a2c24; }
+.od-btn:hover circle, .od-btn:hover rect { stroke: #fff; }
+
+.od-bell path, .od-bell circle { fill: url(#od-brass); stroke: #5c4512; stroke-width: 1.5; }
+.od-bell { transform-box: fill-box; transform-origin: 50% 0; }
+.od-bell.ring { animation: od-ring .18s ease-in-out 6 alternate; }
+.od-bell.ring path { fill: #ffb000; }
+@keyframes od-ring { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+
+.od-svg.locked .od-hit, .od-svg.locked .od-btn, .od-svg.locked .od-wing { cursor: default; }
+.od-svg.locked .od-btn { opacity: .55; }
+
+.readout .reg { font: 700 26px/1.2 var(--serif); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.readout .reg.red { color: #c0261b; }

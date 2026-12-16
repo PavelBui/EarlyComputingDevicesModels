@@ -1,0 +1,18 @@
+/* Bead abacus models (suanpan, Roman abacus). */
+.abacus-svg { filter: drop-shadow(0 8px 14px rgba(40, 20, 5, .35)); }
+.ab-bead { cursor: pointer; }
+.ab-bead:hover { filter: brightness(1.45); }
+.locked .ab-bead { cursor: default; }
+.locked .ab-bead:hover { filter: none; }
+.ab-col-hl { fill: #ffcf4d; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.ab-col-hl.on { opacity: .35; }
+
+.sp-rodval { font: 700 22px var(--serif); fill: #f3e2bd; }
+.sp-rodval.big { fill: #ffb347; }
+
+.ra-label { font: 700 30px var(--serif); fill: #2d1e10; opacity: .8; }
+.ra-label.small { font-size: 26px; }
+.ra-colval { font: 700 20px var(--serif); fill: #f1e3c4; }
+
+.reading-roman { font: 600 26px var(--serif); letter-spacing: .05em; overflow-wrap: anywhere; }
+.reading-frac { font-size: 16px; color: var(--muted); }

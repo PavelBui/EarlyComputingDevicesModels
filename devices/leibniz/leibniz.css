@@ -1,0 +1,72 @@
+.lb-svg { filter: drop-shadow(0 8px 14px rgba(30, 20, 10, .35)); }
+.lb-case { fill: url(#lb-wood); stroke: #3a220d; stroke-width: 3; }
+.lb-rail { fill: url(#lb-steel); stroke: #4b504c; }
+.lb-acc { fill: url(#lb-brass); stroke: #6d5420; stroke-width: 2; }
+.lb-label { font: 600 15px var(--sans); fill: #f6ead0; }
+.lb-label.small { font-size: 13px; }
+.lb-label.dark { fill: #3b2a07; }
+.lb-label.light { fill: #f6ead0; font-size: 14px; }
+.lb-win { fill: #fbf7ea; stroke: #3b2a07; stroke-width: 1.5; }
+.lb-digit { font: 700 30px var(--serif); fill: #1b1b17; font-variant-numeric: tabular-nums; }
+.lb-digit.set { font-size: 24px; }
+.lb-digit.carry { fill: #e07000; }
+.lb-sep { fill: #3b2a07; }
+
+.lb-carriage { transition: transform 300ms ease-in-out; }
+.lb-car { fill: #4a3018; stroke: #2a1808; stroke-width: 2; }
+.lb-mark { fill: #f2cf6c; }
+.lb-drum-body { fill: url(#lb-steel); stroke: #3c403d; stroke-width: 1.2; }
+.lb-ridge { fill: #6b706c; transition: fill var(--lb-dur, 360ms); }
+.lb-ridge.on { fill: #e2a10c; }
+.lb-svg.turning .lb-ridge.on { animation: lb-spin .25s linear infinite alternate; }
+@keyframes lb-spin { from { fill: #e2a10c; } to { fill: #fff0b0; } }
+.lb-axle { stroke: #c8ccc8; stroke-width: 4; }
+.lb-gear { transition: transform var(--lb-dur, 360ms) ease-out; }
+.lb-gear-body { fill: url(#lb-brass); stroke: #5c4512; stroke-width: 1.5; }
+.lb-gear-tooth { stroke: #5c4512; stroke-width: 1.5; }
+.lb-hit { fill: transparent; cursor: ns-resize; }
+.lb-key { fill: #f2cf6c; stroke: #5c4512; cursor: pointer; }
+.lb-key:hover { fill: #fff0b0; }
+
+.lb-paper { fill: #fbf5e2; stroke: #b9a77a; }
+.lb-note-title { font: 700 15px var(--sans); fill: #5a4a2a; }
+.lb-note { font: italic 600 19px var(--serif); fill: #1d3d8a; }
+
+.lb-wing path { fill: #5b3618; stroke: #2a1808; stroke-width: 1.5; }
+.lb-wing { cursor: pointer; }
+.lb-wing:hover path { fill: #8a5a2e; }
+.lb-hub { fill: #f2cf6c; stroke: #5c4512; }
+
+.lb-crank-disc { fill: #4a3018; stroke: #2a1808; stroke-width: 2; }
+.lb-crank-arm { transform-box: view-box; transform-origin: 1100px 150px; }
+.lb-crank-arm line { stroke: #d8dbd7; stroke-width: 12; stroke-linecap: round; }
+.lb-crank-knob { fill: #2a1808; stroke: #aaa; stroke-width: 2; }
+.lb-arrow { fill: none; stroke: #f3e7b4; stroke-width: 3; }
+
+.lb-dial-rim { fill: #2a1808; }
+.lb-dial { transform-box: view-box; transform-origin: 1100px 432px; }
+.lb-dial-disc { fill: url(#lb-brass); stroke: #6d5420; stroke-width: 2; }
+.lb-hole { cursor: pointer; }
+.lb-hole circle { fill: #3b2a07; stroke: #6d5420; }
+.lb-hole text { font: 700 16px var(--sans); pointer-events: none; }
+.lb-hole.black text { fill: #fbf7ea; }
+.lb-hole.red circle { fill: #f7e3d8; stroke: #a12a1a; }
+.lb-hole.red text { fill: #b3241a; font-size: 14px; }
+.lb-hole:hover circle { stroke: #fff; stroke-width: 2; }
+.lb-hole.sel circle { stroke: #fff; stroke-width: 3; }
+.lb-stylus { fill: #c0c4c0; stroke: #222; stroke-width: 2; pointer-events: none; opacity: .9; }
+.lb-stop { fill: #d8dbd7; stroke: #2a1808; }
+
+.lb-btn { cursor: pointer; }
+.lb-btn circle, .lb-btn rect { fill: #5b3618; stroke: #f2cf6c; stroke-width: 2; }
+.lb-btn text { font: 700 24px var(--sans); fill: #f6ead0; pointer-events: none; }
+.lb-btn.wide text { font-size: 15px; }
+.lb-btn.plus circle { fill: #2f5d3a; }
+.lb-btn.minus circle { fill: #7a2c24; }
+.lb-btn:hover circle, .lb-btn:hover rect { stroke: #fff; }
+
+.lb-svg.locked .lb-hit, .lb-svg.locked .lb-btn, .lb-svg.locked .lb-wing,
+.lb-svg.locked .lb-key, .lb-svg.locked .lb-hole { cursor: default; }
+.lb-svg.locked .lb-btn { opacity: .55; }
+
+.readout .reg { font: 700 24px/1.2 var(--serif); letter-spacing: .02em; font-variant-numeric: tabular-nums; }

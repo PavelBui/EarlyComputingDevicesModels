@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="dev.pageTitle">Babbage's Difference Engine</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/device.css">
+  <link rel="stylesheet" href="difference-engine.css">
+</head>
+<body class="device-page">
+  <header class="topbar">
+    <a class="back" href="../../index.html" data-keep-lang data-i18n="nav.back">← All devices</a>
+    <div class="titles">
+      <h1 data-i18n="dev.title">Babbage's Difference Engine</h1>
+      <p data-i18n="dev.subtitle"></p>
+    </div>
+    <div class="actions">
+      <button id="btnHistory" class="btn" type="button" data-i18n="btn.history"></button>
+      <button id="btnFull" class="btn" type="button"></button>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label">
+        <button type="button" data-lang-btn="en">EN</button>
+        <button type="button" data-lang-btn="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="device-main">
+    <section class="machine-stage">
+      <div id="machine" class="stage-svg-host"></div>
+      <p class="hint" data-i18n="hint.manual"></p>
+    </section>
+
+    <section class="panels">
+      <div class="panel controls">
+        <h2 data-i18n="section.controls"></h2>
+        <div class="op-tabs de-presets" role="tablist">
+          <button type="button" role="tab" data-preset="euler"><span class="sym">x² + x + 41</span><span data-i18n="op.euler"></span></button>
+          <button type="button" role="tab" data-preset="square"><span class="sym">x²</span><span data-i18n="op.square"></span></button>
+          <button type="button" role="tab" data-preset="cube"><span class="sym">x³</span><span data-i18n="op.cube"></span></button>
+          <button type="button" role="tab" data-preset="quad"><span class="sym">2x² + 3x + 1</span><span data-i18n="op.quad"></span></button>
+          <button type="button" role="tab" data-preset="custom"><span class="sym">a₀ … a₄</span><span data-i18n="op.custom"></span></button>
+        </div>
+        <p class="op-hint" id="opHint"></p>
+        <div class="de-coefs">
+          <label><span>a₄ · x⁴</span><input id="a4" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+          <label><span>a₃ · x³</span><input id="a3" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+          <label><span>a₂ · x²</span><input id="a2" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+          <label><span>a₁ · x</span><input id="a1" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+          <label><span>a₀</span><input id="a0" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+        </div>
+        <p class="de-poly" id="polyPreview"></p>
+        <div class="inputs">
+          <label class="num"><span data-i18n="lbl.x0"></span><input id="inX0" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+          <label class="num"><span data-i18n="lbl.lines"></span><input id="inN" inputmode="numeric" autocomplete="off" maxlength="2"></label>
+        </div>
+        <p class="error" id="inputErr" hidden></p>
+        <div class="row">
+          <button id="btnRun" class="btn primary" type="button" data-i18n="btn.run"></button>
+          <button id="btnClear" class="btn" type="button" data-i18n="btn.clear"></button>
+        </div>
+        <div class="row">
+          <button id="btnPause" class="btn" type="button" disabled></button>
+          <button id="btnNext" class="btn" type="button" disabled data-i18n="btn.next"></button>
+          <button id="btnStop" class="btn" type="button" disabled data-i18n="btn.stop"></button>
+        </div>
+        <label class="row check"><input type="checkbox" id="chkStep"> <span data-i18n="stepmode.label"></span></label>
+        <label class="row speed"><span data-i18n="speed.label"></span>
+          <input type="range" id="speed" min="0" max="4" step="1" value="1">
+          <span id="speedVal" class="speed-val"></span>
+        </label>
+      </div>
+
+      <div class="panel results">
+        <h2 data-i18n="section.result"></h2>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.poly"></span>
+          <output id="outPoly" class="mid"></output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.last"></span>
+          <output id="outLast" class="big"></output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.cols"></span>
+          <dl class="de-regs" id="outRegs"></dl>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.lines"></span>
+          <output id="outLines" class="mid"></output>
+        </div>
+        <div class="readout">
+          <span class="lbl" data-i18n="res.expected"></span>
+          <output id="outExpected" class="mid">—</output>
+        </div>
+        <p id="outStatus" class="status"></p>
+      </div>
+
+      <div class="panel log">
+        <div class="log-head">
+          <h2 data-i18n="section.log"></h2>
+          <button id="btnClearLog" class="btn small" type="button" data-i18n="btn.clearLog"></button>
+        </div>
+        <ol id="log" class="log-list"></ol>
+      </div>
+
+      <div class="panel de-table-panel">
+        <h2 data-i18n="section.table"></h2>
+        <div class="de-table-wrap" id="tableWrap">
+          <table class="de-table">
+            <thead>
+              <tr><th>x</th><th>f(x)</th><th>Δ¹</th><th>Δ²</th><th>Δ³</th><th>Δ⁴</th><th class="chk" data-i18n="tbl.check"></th></tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <p class="de-table-note" data-i18n="tbl.note"></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="historyDlg">
+    <div class="dlg-head">
+      <h2 data-i18n="hist.title"></h2>
+      <button class="btn small" type="button" id="btnCloseHist" data-i18n="btn.close"></button>
+    </div>
+    <div class="dlg-body history">
+      <figure id="histFig">
+        <img src="../../Images/Difference_Engine.jpg" alt="" onerror="document.getElementById('histFig').hidden=true">
+        <figcaption><span data-i18n="hist.caption"></span><br><small class="credit" data-i18n-html="photo.de.credit"></small></figcaption>
+      </figure>
+      <div data-i18n-html="hist.body"></div>
+    </div>
+  </dialog>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/common-strings.js"></script>
+  <script src="../../assets/js/ui.js"></script>
+  <script src="strings.js"></script>
+  <script src="machine.js"></script>
+  <script src="app.js"></script>
+  <script src="quiz.js"></script>
+  <script src="../../assets/js/quiz.js"></script>
+</body>
+</html>

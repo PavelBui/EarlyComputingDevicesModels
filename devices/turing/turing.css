@@ -1,0 +1,81 @@
+/* Turing machine page. Prefix: tu- */
+.tu-svg { filter: drop-shadow(0 8px 14px rgba(30, 20, 10, .3)); }
+.tu-base { fill: url(#tu-wood); stroke: #2a1406; stroke-width: 3; }
+.tu-rail { fill: url(#tu-metal); stroke: #4b504c; }
+.tu-stand { fill: #4b2a12; stroke: #2a1406; stroke-width: 2; }
+
+.tu-tape-bg { fill: #f7f3e6; stroke: #8f8466; stroke-width: 1.5; }
+.tu-cell { cursor: pointer; }
+.tu-cell-rect { fill: #fbf8ef; stroke: #b9ae90; stroke-width: 1.5; }
+.tu-cell:hover .tu-cell-rect { fill: #fff1c9; }
+.tu-cell.under .tu-cell-rect { fill: #fffdf6; }
+.tu-cell.flash .tu-cell-rect { fill: #ffd98a; }
+.tu-sym { font: 700 38px var(--serif); fill: #1b1b17; pointer-events: none; }
+.tu-cell.flash .tu-sym { fill: #a3360b; }
+.tu-idx { font: 600 14px var(--sans); fill: #6d5f48; pointer-events: none; }
+.tu-svg.locked .tu-cell { cursor: default; }
+.tu-svg.locked .tu-cell:hover .tu-cell-rect { fill: #fbf8ef; }
+
+.tu-reel-tape { fill: #f2ede0; stroke: #8f8466; stroke-width: 2; }
+.tu-reel-disc { fill: #3a3f3c; stroke: #1d201e; stroke-width: 2; }
+.tu-reel-hole { fill: #d9d2bf; }
+.tu-reel-hub { fill: url(#tu-metal); stroke: #1d201e; }
+
+.tu-window { fill: none; stroke: #c0261b; stroke-width: 4; }
+.tu-post { fill: url(#tu-metal); stroke: #4b504c; }
+.tu-head-box { fill: url(#tu-brass); stroke: #6d5420; stroke-width: 2.5; }
+.tu-head-label { font: 700 14px var(--sans); fill: #3b2a07; letter-spacing: .12em; }
+.tu-head-small { font: 700 16px var(--sans); fill: #3b2a07; }
+.tu-lcd { fill: #12261a; stroke: #2b2b2b; stroke-width: 3; }
+.tu-lcd-text { font: 700 44px Consolas, "Courier New", monospace; fill: #7dff9a; }
+.tu-lcd-text.small { font-size: 34px; }
+.tu-lcd-text.halt { fill: #ff7a6b; }
+.tu-lamp { fill: #5d1610; stroke: #2a0a06; stroke-width: 2; }
+.tu-lamp.on { fill: #ff3b2a; filter: drop-shadow(0 0 6px #ff6b4a); }
+.tu-lamp.stuck { fill: #ffb020; }
+.tu-stylus-body { fill: url(#tu-metal); stroke: #4b504c; }
+.tu-stylus-tip { fill: #2b2b2b; }
+
+.tu-label { font: 600 16px var(--sans); fill: #3b2a07; }
+.tu-label.light { fill: #f6ead0; }
+
+.tu-btn { cursor: pointer; }
+.tu-btn circle { fill: #5b3618; stroke: #f2cf6c; stroke-width: 2; }
+.tu-btn text { font: 700 22px var(--sans); fill: #f6ead0; pointer-events: none; }
+.tu-btn:hover circle { stroke: #fff; }
+.tu-svg.locked .tu-btn { opacity: .5; cursor: default; }
+
+/* panels: controls | table | result, log below */
+.tu-panels { grid-template-columns: minmax(320px, 1fr) minmax(380px, 1.25fr) minmax(280px, .9fr); }
+.tu-panels .panel.log { grid-column: 1 / -1; }
+@media (max-width: 1100px) { .tu-panels { grid-template-columns: 1fr 1fr; } .tu-table-panel { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .tu-panels { grid-template-columns: 1fr; } }
+
+.tu-tabs { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+.tu-tabs button .sym { font-size: 22px; }
+.tu-input { text-align: left !important; letter-spacing: .12em !important; font-family: Consolas, "Courier New", monospace !important; }
+
+.tu-table-wrap { overflow-x: auto; }
+.tu-table { border-collapse: collapse; width: 100%; font-size: 17px; }
+.tu-table th, .tu-table td { border: 1px solid var(--line); padding: 5px 8px; text-align: center; white-space: nowrap; }
+.tu-table thead th { background: #efe5cf; font-size: 15px; }
+.tu-table tbody th { background: #f7f0e0; font-family: Consolas, "Courier New", monospace; }
+.tu-table td { font-family: Consolas, "Courier New", monospace; }
+.tu-table td.tu-none { color: #b5a98d; }
+.tu-table td.tu-tohalt { color: #a3260b; }
+.tu-table tr.cur th { background: #fde9b0; }
+.tu-table tr.cur td { background: #fff7de; }
+.tu-table td.cur { background: #f2b33d !important; color: #1b1b17; font-weight: 700; outline: 3px solid #a36a00; outline-offset: -3px; }
+.tu-table td.missing { background: #f9d2cd !important; outline: 3px solid var(--err); outline-offset: -3px; }
+.tu-start { display: block; font: 600 11px var(--sans); color: var(--muted); }
+.tu-legend { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.tu-errs { padding-left: 20px; font-size: 15px; }
+
+.tu-edit-cell { padding: 3px 4px !important; }
+.tu-edit-cell select { font: 15px Consolas, "Courier New", monospace; padding: 2px 1px; margin: 1px; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
+.tu-name { width: 5.2em; font: 700 15px Consolas, "Courier New", monospace; padding: 3px 4px; border: 1px solid var(--line); border-radius: 5px; }
+
+.tu-readouts { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 18px; justify-content: start; }
+.tu-mono { font-family: Consolas, "Courier New", monospace !important; letter-spacing: .06em; }
+#outState.tu-halt { color: var(--err); }
+.tu-panels > .panel { min-width: 0; }

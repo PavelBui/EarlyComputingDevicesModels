@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="dev.pageTitle">Antikythera mechanism</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/device.css">
+  <link rel="stylesheet" href="antikythera.css">
+</head>
+<body class="device-page">
+  <header class="topbar">
+    <a class="back" href="../../index.html" data-keep-lang data-i18n="nav.back">← All devices</a>
+    <div class="titles">
+      <h1 data-i18n="dev.title">Antikythera mechanism</h1>
+      <p data-i18n="dev.subtitle"></p>
+    </div>
+    <div class="actions">
+      <button id="btnHistory" class="btn" type="button" data-i18n="btn.history"></button>
+      <button id="btnFull" class="btn" type="button"></button>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label">
+        <button type="button" data-lang-btn="en">EN</button>
+        <button type="button" data-lang-btn="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="device-main">
+    <section class="machine-stage">
+      <div class="stage-bar">
+        <div class="view-tabs">
+          <button type="button" data-view="dials" data-i18n="ak.viewDials"></button>
+          <button type="button" data-view="gears" data-i18n="ak.viewGears"></button>
+        </div>
+        <output id="bigDate" class="big-date"></output>
+      </div>
+      <div id="machine" class="stage-svg-host"></div>
+      <p class="hint" data-i18n="hint.manual"></p>
+    </section>
+
+    <section class="panels">
+      <div class="panel controls">
+        <h2 data-i18n="ak.sec.date"></h2>
+        <div class="inputs date-inputs">
+          <label class="num day"><span data-i18n="ak.day"></span><input id="inDay" inputmode="numeric" maxlength="2"></label>
+          <label class="num month"><span data-i18n="ak.month"></span><select id="inMonth"></select></label>
+          <label class="num year"><span data-i18n="ak.year"></span><input id="inYear" inputmode="numeric" maxlength="4"></label>
+          <label class="num era"><span data-i18n="ak.era"></span><select id="inEra"></select></label>
+        </div>
+        <p class="error" id="inputErr" hidden></p>
+        <div class="row">
+          <button id="btnSet" class="btn primary" type="button" data-i18n="ak.set"></button>
+          <button id="btnToday" class="btn" type="button" data-i18n="ak.today"></button>
+        </div>
+        <h3 class="sub-h" data-i18n="ak.sec.crank"></h3>
+        <div class="row steps">
+          <button class="btn" type="button" data-step="y" data-n="-1" data-i18n="ak.step.-y"></button>
+          <button class="btn" type="button" data-step="m" data-n="-1" data-i18n="ak.step.-m"></button>
+          <button class="btn" type="button" data-step="d" data-n="-1" data-i18n="ak.step.-d"></button>
+          <button class="btn" type="button" data-step="d" data-n="1" data-i18n="ak.step.+d"></button>
+          <button class="btn" type="button" data-step="m" data-n="1" data-i18n="ak.step.+m"></button>
+          <button class="btn" type="button" data-step="y" data-n="1" data-i18n="ak.step.+y"></button>
+        </div>
+        <div class="row">
+          <button id="btnBack" class="btn" type="button"></button>
+          <button id="btnPlay" class="btn" type="button"></button>
+        </div>
+        <label class="row speed"><span data-i18n="ak.rate"></span>
+          <input type="range" id="rate" min="0" max="3" step="1" value="1">
+          <span id="rateVal" class="speed-val"></span>
+        </label>
+        <h3 class="sub-h" data-i18n="ak.sec.examples"></h3>
+        <div class="row examples">
+          <button class="btn small" type="button" data-example="-584,5,28" data-i18n="ak.ex.thales"></button>
+          <button class="btn small" type="button" data-example="-43,3,15" data-i18n="ak.ex.ides"></button>
+          <button class="btn small" type="button" data-example="1999,8,11" data-i18n="ak.ex.1999"></button>
+          <button class="btn small" type="button" data-example="2026,8,12" data-i18n="ak.ex.2026"></button>
+        </div>
+      </div>
+
+      <div class="panel results">
+        <h2 data-i18n="ak.sec.read"></h2>
+        <dl id="readouts" class="readouts"></dl>
+      </div>
+
+      <div class="panel explain">
+        <h2 data-i18n="ak.sec.explain"></h2>
+        <div class="explain-body" data-i18n-html="ak.explain"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="historyDlg">
+    <div class="dlg-head">
+      <h2 data-i18n="hist.title"></h2>
+      <button class="btn small" type="button" id="btnCloseHist" data-i18n="btn.close"></button>
+    </div>
+    <div class="dlg-body history">
+      <figure>
+        <img src="../../Images/Machine_d'AnticythКre.jpg" alt="">
+        <figcaption><span data-i18n="hist.caption"></span><br><small class="credit" data-i18n-html="photo.antikythera.credit"></small></figcaption>
+      </figure>
+      <div data-i18n-html="hist.body"></div>
+    </div>
+  </dialog>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/common-strings.js"></script>
+  <script src="../../assets/js/ui.js"></script>
+  <script src="strings.js"></script>
+  <script src="astro.js"></script>
+  <script src="dials.js"></script>
+  <script src="gears.js"></script>
+  <script src="app.js"></script>
+  <script src="quiz.js"></script>
+  <script src="../../assets/js/quiz.js"></script>
+</body>
+</html>

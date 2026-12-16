@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="gallery.pageTitle">Models of Early Computing Devices</title>
+  <link rel="stylesheet" href="assets/css/common.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="titles">
+      <h1 data-i18n="gallery.title">Models of Early Computing Devices</h1>
+      <p data-i18n="gallery.subtitle"></p>
+    </div>
+    <div class="actions">
+      <button id="btnFull" class="btn" type="button"></button>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label">
+        <button type="button" data-lang-btn="en">EN</button>
+        <button type="button" data-lang-btn="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery-main">
+    <p class="intro" data-i18n="gallery.intro"></p>
+    <section class="timeline" aria-labelledby="tlTitle">
+      <h2 id="tlTitle" data-i18n="tl.title"></h2>
+      <div class="tl-plot" id="tlPlot"></div>
+      <div class="tl-legend" id="tlLegend"></div>
+      <p class="tl-hint" data-i18n="tl.hint"></p>
+    </section>
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <footer class="site" data-i18n="course"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/common-strings.js"></script>
+  <script src="assets/js/devices.js"></script>
+  <script>
+    (function () {
+      var t = I18N.t;
+      var cards = document.getElementById('cards');
+
+      function render() {
+        cards.innerHTML = '';
+        window.DEVICES.forEach(function (d) {
+          var a = document.createElement('article');
+          a.className = 'card';
+          a.id = 'card-' + d.id;
+          a.innerHTML =
+            '<img alt="">' +
+            '<div class="body"><h2></h2><div class="meta"></div><p></p><small class="credit"></small>' +
+            '<a class="btn primary open"></a></div>';
+          var img = a.querySelector('img');
+          img.onerror = function () {
+            var ph = document.createElement('div');
+            ph.className = 'placeholder';
+            ph.textContent = t('gallery.noPhoto');
+            img.replaceWith(ph);
+          };
+          img.src = d.image;
+          img.alt = t('dev.' + d.id + '.title');
+          a.querySelector('h2').textContent = t('dev.' + d.id + '.title');
+          a.querySelector('.meta').textContent = t('dev.' + d.id + '.inventor') + ' · ' + t('dev.' + d.id + '.year');
+          a.querySelector('p').textContent = t('dev.' + d.id + '.desc');
+          if (d.credit) a.querySelector('.credit').innerHTML = t(d.credit);
+          else a.querySelector('.credit').remove();
+          var link = a.querySelector('a.open');
+          link.href = d.href + '?lang=' + I18N.lang;
+          link.textContent = t('gallery.open');
+          cards.appendChild(a);
+        });
+        var soon = document.createElement('article');
+        soon.className = 'card soon';
+        soon.innerHTML = '<div class="placeholder">+</div><div class="body"><h2></h2><p></p></div>';
+        soon.querySelector('h2').textContent = t('gallery.soon.title');
+        soon.querySelector('p').textContent = t('gallery.soon.desc');
+        cards.appendChild(soon);
+      }
+
+      /* ---------- timeline ---------- */
+      var KINDS = ['manual', 'analog', 'mechanical', 'program', 'theory', 'electronic'];
+      var plot = document.getElementById('tlPlot');
+      var legend = document.getElementById('tlLegend');
+      var BREAK = 1500, MIN = -250, MAX = 1960, LEFT = 0.15, GAP = 0.03;
+
+      // Piecewise axis: [MIN, BREAK] compressed into the first 15 %, [BREAK, MAX] linear after a gap.
+      function xOf(year, w) {
+        var f = year <= BREAK
+          ? (year - MIN) / (BREAK - MIN) * LEFT
+          : LEFT + GAP + (year - BREAK) / (MAX - BREAK) * (1 - LEFT - GAP);
+        return 12 + f * (w - 24);
+      }
+      function yearLabel(y) { return y < 0 ? t('tl.bc', { y: -y }) : String(y); }
+
+      function el(tag, cls, parent) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+
+      function jumpTo(id) {
+        var card = document.getElementById('card-' + id);
+        if (!card) return;
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('flash');
+        void card.offsetWidth;
+        card.classList.add('flash');
+      }
+
+      function renderTimeline() {
+        plot.innerHTML = '';
+        var w = plot.clientWidth;
+        if (!w) return;
+        var LANE = 34, AXIS_GAP = 18;
+
+        // labels first (to measure), then assign lanes greedily from left to right
+        var items = window.DEVICES.slice().sort(function (a, b) { return a.from - b.from || a.to - b.to; }).map(function (d) {
+          var lab = el('button', 'tl-label kind-' + d.kind, plot);
+          lab.type = 'button';
+          lab.textContent = t('tl.' + d.id);
+          lab.title = t('dev.' + d.id + '.title') + ' · ' + t('dev.' + d.id + '.year');
+          lab.addEventListener('click', function () { jumpTo(d.id); });
+          var x1 = xOf(d.from, w), x2 = xOf(d.to, w);
+          return { d: d, lab: lab, x: (x1 + x2) / 2, x1: x1, x2: x2, wd: lab.offsetWidth };
+        });
+        var laneEnd = [];
+        items.forEach(function (it) {
+          var left = Math.max(0, Math.min(w - it.wd, it.x - it.wd / 2));
+          var lane = 0;
+          while (laneEnd[lane] != null && laneEnd[lane] > left - 8) lane++;
+          laneEnd[lane] = left + it.wd;
+          it.left = left; it.lane = lane;
+        });
+        var lanes = laneEnd.length;
+        var axisY = lanes * LANE + AXIS_GAP;
+        plot.style.height = (axisY + 44) + 'px';
+
+        items.forEach(function (it) {
+          var top = (lanes - 1 - it.lane) * LANE;
+          it.lab.style.left = it.left + 'px';
+          it.lab.style.top = top + 'px';
+          var stem = el('div', 'tl-stem kind-' + it.d.kind, plot);
+          stem.style.left = it.x + 'px';
+          stem.style.top = (top + 26) + 'px';
+          stem.style.height = (axisY - top - 26) + 'px';
+          var bar = el('div', 'tl-bar kind-' + it.d.kind, plot);
+          bar.style.left = (it.x1 - 5) + 'px';
+          bar.style.width = (it.x2 - it.x1 + 10) + 'px';
+          bar.style.top = (axisY - 5) + 'px';
+        });
+
+        var axis = el('div', 'tl-axis', plot);
+        axis.style.top = axisY + 'px';
+        var brk = el('div', 'tl-break', plot);
+        brk.style.left = (12 + LEFT * (w - 24)) + 'px';
+        brk.style.width = (GAP * (w - 24)) + 'px';
+        brk.style.top = (axisY - 9) + 'px';
+        [-200, 1000, 1500, 1600, 1700, 1800, 1900].forEach(function (y) {
+          var x = y === 1500 ? xOf(BREAK + 0.001, w) : xOf(y, w);
+          var tk = el('div', 'tl-tick', plot);
+          tk.style.left = x + 'px';
+          tk.style.top = (axisY + 6) + 'px';
+          tk.textContent = yearLabel(y);
+        });
+
+        legend.innerHTML = '';
+        KINDS.forEach(function (k) {
+          if (!window.DEVICES.some(function (d) { return d.kind === k; })) return;
+          var li = el('span', 'tl-key kind-' + k, legend);
+          li.textContent = t('tl.kind.' + k);
+        });
+      }
+      window.addEventListener('resize', renderTimeline);
+
+      var btnFull = document.getElementById('btnFull');
+      function fullLabel() {
+        btnFull.textContent = t(document.fullscreenElement ? 'btn.exitFullscreen' : 'btn.fullscreen');
+      }
+      btnFull.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen().catch(function () {});
+      });
+      document.addEventListener('fullscreenchange', fullLabel);
+
+      I18N.onChange(function () { render(); renderTimeline(); fullLabel(); });
+      I18N.init();
+      render();
+      renderTimeline();
+      fullLabel();
+    })();
+  </script>
+</body>
+</html>

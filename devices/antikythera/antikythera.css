@@ -1,0 +1,73 @@
+.stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 4px 8px; flex-wrap: wrap; }
+.view-tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.view-tabs button { font: inherit; font-size: 15px; padding: 6px 14px; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.view-tabs button.active { background: var(--accent); color: #fff; }
+.big-date { font: 700 24px var(--serif); color: var(--accent); }
+
+.ak-svg { filter: drop-shadow(0 6px 12px rgba(30, 35, 20, .35)); }
+.ak-plate { fill: url(#ak-bronze); stroke: #2b2f22; stroke-width: 3; }
+.ak-gears .ak-plate { fill: #4a5340; }
+.ak-title { font: 700 22px var(--serif); fill: #eef0dc; letter-spacing: .04em; }
+.ak-dial-name { font: 700 18px var(--serif); fill: #f3e7b4; }
+.ak-small { font: 15px var(--sans); fill: #e6e9d4; }
+.ak-tiny { font: 600 12px var(--sans); fill: #e6e9d4; }
+.ak-ring-bg { fill: #3a4130; stroke: #20241a; stroke-width: 2; }
+.ak-cal-ring { fill: #6e7a5a; stroke: #20241a; stroke-width: 2; }
+.ak-zod-ring { fill: #8a956f; stroke: #20241a; stroke-width: 2; }
+.ak-line { fill: none; stroke: #20241a; stroke-width: 1.5; }
+.ak-tick { stroke: #1d2117; stroke-width: 1.2; }
+.ak-cal-text { font: 600 14px var(--serif); fill: #f4f0d8; }
+.ak-zod-text { font: 700 16px var(--serif); fill: #1d2117; }
+.ak-sun-ptr { stroke: #f2c14e; stroke-width: 6; stroke-linecap: round; }
+.ak-moon-ptr { stroke: #d9dde6; stroke-width: 4; stroke-linecap: round; }
+
+.ak-crank { cursor: grab; touch-action: none; }
+.ak-crank:active { cursor: grabbing; }
+.ak-crank-disc { fill: #59634a; stroke: #20241a; stroke-width: 2; }
+.ak-crank-arm line { stroke: #c9b26a; stroke-width: 8; stroke-linecap: round; }
+.ak-crank-knob { fill: #e0c76f; stroke: #5a4100; stroke-width: 2; }
+
+.ak-back-face { fill: #3a4130; stroke: #20241a; stroke-width: 2; }
+.ak-spiral { fill: none; stroke: #c9d1b0; stroke-width: 1.6; }
+.ak-cell { stroke: #9aa486; stroke-width: .8; }
+.ak-cell-hl { fill: #f2c14e; fill-opacity: .75; }
+.ak-back-ptr { stroke: #f2c14e; stroke-width: 3.5; stroke-linecap: round; }
+.ak-slider { fill: #ff7a1a; stroke: #2b1500; stroke-width: 1.5; }
+.ak-sub { fill: #2a3022; stroke: #c9d1b0; stroke-width: 1.5; }
+.ak-sub-sector { fill: transparent; stroke: #9aa486; stroke-width: .8; }
+.ak-sub-sector.on { fill: #f2c14e; fill-opacity: .55; }
+.ak-sub-text { font: 700 12px var(--sans); fill: #eef0dc; pointer-events: none; }
+.ak-sub-ptr { stroke: #ff7a1a; stroke-width: 2.5; stroke-linecap: round; }
+.ak-glyph circle { stroke: #1d2117; stroke-width: 1; }
+.ak-glyph.lunar circle { fill: #b8c9ff; }
+.ak-glyph.solar circle { fill: #ffd23f; }
+.ak-glyph.both circle { fill: #ff8a3d; }
+
+.ak-gear { fill: #9a8f5e; stroke: #2b2a18; stroke-width: 1.2; }
+.ak-gear-k2 { fill: #b7a86a; fill-opacity: .8; }
+.ak-gear-hole { fill: #4a5340; stroke: #2b2a18; stroke-width: 1; }
+.ak-gear-inner { fill: none; stroke: #6e6640; stroke-width: 1.5; }
+.ak-gear-mark { stroke: #f2c14e; stroke-width: 3; stroke-linecap: round; }
+.ak-gear-label { font: 700 15px var(--sans); fill: #f3e7b4; }
+.ak-axle { stroke: #f3e7b4; stroke-width: 2; stroke-dasharray: 6 5; opacity: .75; }
+.ak-slot { fill: #2b2a18; stroke: #f2c14e; stroke-width: 1.5; }
+.ak-out { font: 700 16px var(--sans); fill: #ffd86b; }
+
+.date-inputs { flex-wrap: wrap; }
+.date-inputs .day { flex: 0 0 70px; }
+.date-inputs .month { flex: 1 1 150px; }
+.date-inputs .year { flex: 0 0 100px; }
+.date-inputs .era { flex: 0 0 110px; }
+.date-inputs select { font-size: 18px; padding: 8px 6px; }
+.date-inputs input { font-size: 22px; }
+.sub-h { font-size: 16px; color: var(--accent); margin: 16px 0 0; }
+.row.steps .btn { padding: 6px 10px; font-size: 14px; }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.readouts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 15.5px; }
+.readouts dt { color: var(--muted); }
+.readouts dd { margin: 0; font-weight: 600; }
+.readouts dd.eclipse { color: var(--warn); }
+.explain-body { font-size: 15px; max-height: 520px; overflow-y: auto; }
+.explain-body ul { padding-left: 20px; margin: 0; }
+.explain-body li { margin-bottom: 6px; }

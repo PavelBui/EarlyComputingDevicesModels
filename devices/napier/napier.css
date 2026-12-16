@@ -1,0 +1,27 @@
+.napier-svg { filter: drop-shadow(0 6px 10px rgba(60, 35, 10, .3)); }
+.np-head { font: 700 34px var(--serif); fill: #3a240c; }
+.np-index-num { font: 700 30px var(--serif); fill: #6d1f12; pointer-events: none; }
+.np-index-cell { cursor: pointer; }
+.np-index-cell:hover rect { fill: rgba(255, 196, 64, .35); }
+.np-index-cell.on rect { fill: rgba(255, 170, 0, .45); }
+.locked .np-index-cell, .locked .np-tray-bone, .locked .np-board-bone { cursor: default; }
+.np-tens, .np-units { font: 600 21px var(--serif); fill: #2d1e0c; pointer-events: none; }
+.np-tens.zero { fill: #9b8a6a; }
+.np-tray-bone, .np-board-bone { cursor: pointer; }
+.np-tray-bone:hover, .np-board-bone:hover { filter: brightness(1.08) drop-shadow(0 0 6px #ffb300); }
+.locked .np-tray-bone:hover, .locked .np-board-bone:hover { filter: none; }
+.np-rowband { fill: #ffd54d; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.np-rowband.on { opacity: .35; }
+.np-tri { fill: #ff8a00; fill-opacity: .55; stroke: #c25e00; stroke-width: 2; pointer-events: none; }
+.np-caption { font: 600 20px var(--serif); fill: #5a3a16; }
+.np-formula { font: 600 22px var(--sans); fill: #2d2416; }
+.np-digits { font: 700 60px var(--serif); fill: #8a5a14; letter-spacing: .08em; }
+.np-note { font: 600 20px var(--sans); fill: #2e7d32; }
+
+.sheet {
+  font: 600 20px/1.35 Consolas, "Courier New", monospace;
+  white-space: pre; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 12px; min-height: 3em; overflow-x: auto;
+}
+.sheet .rule { border-bottom: 2px solid var(--ink); }
+.sheet .total { color: var(--accent); font-weight: 700; }
