@@ -1,98 +1,107 @@
-# Модели ранних вычислительных устройств
+# Models of Early Computing Devices
 
-Интерактивные модели для курса «Введение в цифровые технологии». Интерфейс на английском (по умолчанию) и русском языках.
+**English** | [Русский](README.ru.md)
 
-Устройства (в хронологическом порядке):
+**Open online:** https://pavelbui.github.io/EarlyComputingDevicesModels/
 
-| Модель | Что можно делать |
+Interactive models for the course "Introduction to Digital Technology". The interface is in English (default) and Russian.
+
+Devices, in chronological order:
+
+| Model | What you can do |
 |---|---|
-| Антикитерский механизм (II в. до н. э.) | задать дату или крутить ручку; лицевые циферблаты (египетский календарь, зодиак, Солнце, Луна и фаза), задние (Метон, Каллипп, игры, сарос с затмениями, экселигмос); схема зубчатых передач со штифтом и пазом |
-| Римский ручной абак (I–III вв.) | сложение и вычитание с пояснением каждого шага; римская запись числа; колонки унций и долей унции (вручную) |
-| Суаньпань (китайский абак) | сложение и вычитание по правилам дополнения до 5 и до 10, пошагово |
-| Палочки Непера (1617) | умножение многозначного на многозначное: выкладка палочек, чтение по диагоналям, сумма частичных произведений |
-| Логарифмическая линейка (1620–1630-е) | аналоговый вычислитель: шкалы C/D, CI, A/B, K, L; движок и бегунок перетаскиваются мышью; умножение (с переброской движка), деление, квадрат, корень, куб, кубический корень, логарифм, 1/x; погрешность отсчёта |
-| Паскалина (1642) | сложение, вычитание (дополнение до девяти), умножение и деление; перенос разрядов, журнал шагов |
-| Машина Лейбница (1672–1694) | все четыре действия: ступенчатые валики с шестерёнками, ручка вперёд/назад, диск множителя, сдвиг установочной части; частное записывается «на бумаге»; работа вручную |
-| Жаккардовый ткацкий станок (1801–1804) | программа на перфокартах: карта = ряд узора, отверстие = поднятая нить; 8 узоров, редактор узора на клетчатой бумаге, правка отверстий на картах, повтор цепи, пошаговый цикл станка, двоичный вид карт |
-| Арифмометр Томаса (1820–1851) | все четыре действия: движки над ступенчатыми валиками, рычаг сложение/вычитание, ручка в одну сторону, подъёмная каретка, головки счётчика результата, счётчик оборотов; работа вручную |
-| Разностная машина Бэббиджа (1822–1849) | таблица многочлена (до 4-й степени) методом конечных разностей: 5 столбцов цифровых колёс, переносы, печать строк, таблица разностей; работа вручную |
-| Аналитическая машина Бэббиджа (1834–1871, проект) | архитектура компьютера: склад (память), мельница (процессор), программа на перфокартах с условными переходами и циклами; 6 программ (в т. ч. n!, НОД Евклида) |
-| Арифмометр Однера (1873–1890) | все четыре действия: рычажки, ручка вперёд/назад, сдвиг каретки, счётчик оборотов, звонок; работа вручную |
-| Табулятор Холлерита (1889–1890) | обработка данных переписи: перфокарты, пантограф-перфоратор, пресс со штырьками и ртутью, 16 стрелочных счётчиков, счётчик «И», сортировочный ящик |
-| Машина Тьюринга (1936) | теоретическая машина: лента, головка, таблица правил; 5 программ (двоичное +1, унарное сложение, чётность, копирование, «усердный бобёр»), редактор таблицы, пошаговый режим |
-| Машины Цузе Z1–Z3 (1936–1941) | двоичные числа с плавающей запятой (22 бита), реле, память на 64 слова, программа на киноплёнке; 5 программ команд Z3, преобразователь чисел |
-| ENIAC (1943–1945) | электронная десятичная машина: кольцевые счётчики с неоновыми лампами, аккумуляторы, программа набирается кабелями и переключателями (коммутационная панель, лист настройки); 5 программ, время работы в миллисекундах |
-| EDSAC (1949) | архитектура фон Неймана: программа и данные в одной памяти (ртутные линии задержки), цикл «выборка — декодирование — выполнение», счётчик команд, аккумулятор; 6 программ на командах EDSAC (в т. ч. таблица квадратов и самоизменяющаяся программа), ассемблер, правка памяти |
+| Antikythera mechanism (2nd century BC) | set a date or turn the crank; front dials (Egyptian calendar, zodiac, Sun, Moon and its phase) and back dials (Metonic, Callippic, games, Saros with eclipses, Exeligmos); gear train diagram with the pin-and-slot mechanism |
+| Roman hand abacus (1st–3rd centuries AD) | addition and subtraction with every step explained; Roman numeral notation; columns for ounces and fractions of an ounce (manual) |
+| Suanpan (Chinese abacus) | addition and subtraction with the 5- and 10-complement rules, step by step |
+| Napier's bones (1617) | multi-digit multiplication: laying out the rods, reading along the diagonals, adding the partial products |
+| Slide rule (1620–1630s) | analog calculator: C/D, CI, A/B, K and L scales; drag the slide and cursor with the mouse; multiplication (with index switching), division, square, square root, cube, cube root, logarithm, 1/x; reading error |
+| Pascaline (1642) | addition, subtraction (nines' complement), multiplication and division; carries, step log |
+| Leibniz stepped reckoner (1672–1694) | all four operations: stepped drums with gears, crank forwards and backwards, multiplier dial, shifting the setting section; the quotient is written "on paper"; manual use |
+| Jacquard loom (1801–1804) | a program on punched cards: one card = one row of the pattern, a hole = a lifted thread; 8 patterns, a squared-paper pattern editor, editing holes on cards, repeating the chain, the loom cycle step by step, binary view of the cards |
+| Thomas arithmometer (1820–1851) | all four operations: sliders over stepped drums, add/subtract lever, one-way crank, lifting carriage, result-register knobs, revolution counter; manual use |
+| Babbage's Difference Engine (1822–1849) | a table of a polynomial (up to degree 4) by the method of finite differences: 5 columns of figure wheels, carries, printing rows, a table of differences; manual use |
+| Babbage's Analytical Engine (1834–1871, design) | computer architecture: Store (memory), Mill (processor), a program on punched cards with conditional jumps and loops; 6 programs (including n! and Euclid's GCD) |
+| Odhner arithmometer (1873–1890) | all four operations: pinwheel levers, crank forwards and backwards, carriage shift, revolution counter, bell; manual use |
+| Hollerith tabulating machine (1889–1890) | processing census data: punched cards, pantograph punch, a press with pins and mercury cups, 16 dial counters, an AND counter, a sorting box |
+| Turing machine (1936) | a theoretical machine: tape, head, table of rules; 5 programs (binary +1, unary addition, parity, copy, "busy beaver"), table editor, step mode |
+| Zuse Z1–Z3 (1936–1941) | binary floating-point numbers (22 bits), relays, a 64-word memory, a program punched on film; 5 programs of Z3 instructions, a number converter |
+| ENIAC (1943–1945) | an electronic decimal machine: ring counters with neon lamps, accumulators, a program set up with cables and switches (plugboard, setup sheet); 5 programs, run time in milliseconds |
+| EDSAC (1949) | the von Neumann architecture: program and data in one memory (mercury delay lines), the fetch–decode–execute cycle, program counter, accumulator; 6 programs in EDSAC orders (including a table of squares and a self-modifying program), an assembler, memory editing |
 
-На главной странице над карточками есть **лента времени**: устройства по годам, цвет показывает тип (ручные, аналоговые, механические, с программным управлением, теория, электронные); щелчок переходит к карточке.
-На каждой странице модели есть кнопка **«Тест»**: 5 вопросов с объяснениями, по желанию (данные в `devices/<id>/quiz.js`, движок `assets/js/quiz.js`).
+The gallery page has a **timeline** above the cards: devices by year, coloured by type (manual aids, analog, mechanical calculators, program-controlled machines, theory, electronic computers); click a device to jump to its card.
+Every model page has an optional **Quiz** button: 5 questions with explanations (data in `devices/<id>/quiz.js`, engine in `assets/js/quiz.js`).
 
-## Запуск
+## Running
 
-Откройте `index.html` двойным щелчком (Chrome или Edge). Ничего устанавливать не нужно, интернет не требуется.
-Выбранный язык запоминается и переносится между страницами.
+Online: https://pavelbui.github.io/EarlyComputingDevicesModels/ (GitHub Pages).
 
-## Структура
+Locally: double-click `index.html` (Chrome or Edge). Nothing to install, no internet connection needed.
+The chosen language is remembered and carried between pages. To open a page in Russian directly, add `?lang=ru` to the address.
+
+## Structure
 
 ```
-index.html                    галерея устройств
-Images/                       фотографии
-assets/css/common.css         общие стили
-assets/css/device.css         общая раскладка страниц моделей
-assets/css/abacus.css         стили абаков
-assets/js/i18n.js             переключение языка (EN/RU)
-assets/js/quiz.js             тест «Проверь себя» на страницах моделей
-assets/js/common-strings.js   общие тексты, тексты карточек галереи, подписи к фото
-assets/js/devices.js          список устройств галереи
-assets/js/ui.js               общие помощники: журнал шагов, пошаговый режим/пауза, полный экран, окно «История»
-assets/js/abacus-engine.js    общий движок абаков (стержни, косточки, анимация)
-assets/js/abacus-ops.js       алгоритмы сложения и вычитания на абаке
-assets/js/abacus-app.js       общая страница абака: ввод, запуск, журнал, результат
-assets/js/abacus-strings.js   тексты абаков
-devices/antikythera/          Антикитерский механизм: astro.js (астрономия и циклы), dials.js (циферблаты), gears.js (шестерни), app.js
-devices/roman-abacus/         римский абак: roman.js (рисунок, колонки, римская запись)
-devices/suanpan/              суаньпань: suanpan.js
-devices/napier/               палочки Непера: napier.js
-devices/slide-rule/           логарифмическая линейка: machine.js (шкалы и рисунок), app.js (действия и страница)
-devices/pascaline/            Паскалина: machine.js, operations.js, app.js
-devices/leibniz/              машина Лейбница: machine.js (рисунок и механика), app.js (алгоритмы и страница)
-devices/jacquard/             жаккардовый станок: machine.js (рисунок и цикл станка), app.js (узоры, редактор, цепь карт и страница)
-devices/thomas/               арифмометр Томаса: machine.js (рисунок и механика), app.js (алгоритмы и страница)
-devices/difference-engine/    разностная машина Бэббиджа: machine.js (рисунок и механика), app.js (алгоритм и страница)
-devices/analytical-engine/    аналитическая машина Бэббиджа: machine.js (рисунок и анимация), app.js (интерпретатор карт и страница)
-devices/odhner/               арифмометр Однера: machine.js (рисунок и механика), app.js (алгоритмы и страница)
-devices/hollerith/            табулятор Холлерита: machine.js (рисунок и механика), app.js (колода, перфоратор и страница)
-devices/turing/               машина Тьюринга: machine.js (лента и рисунок), app.js (программы и страница)
-devices/zuse/                 машины Цузе: z3float.js (формат и арифметика), machine.js (рисунок), app.js (программы и страница)
-devices/eniac/                ENIAC: machine.js (рисунок, кольцевые счётчики, кабели), app.js (программы, коммутация и страница)
-devices/edsac/                EDSAC: machine.js (машина и рисунок), app.js (программы, ассемблер и страница)
+index.html                    device gallery and timeline
+Images/                       photographs
+assets/css/common.css         shared styles (gallery, timeline, dialogs, quiz)
+assets/css/device.css         shared layout of model pages
+assets/css/abacus.css         abacus styles
+assets/js/i18n.js             language switching (EN/RU)
+assets/js/quiz.js             "Check yourself" quiz on model pages
+assets/js/common-strings.js   shared texts, gallery card texts, photo credits
+assets/js/devices.js          list of gallery devices (with timeline years and type)
+assets/js/ui.js               shared helpers: step log, step mode/pause, full screen, History dialog
+assets/js/abacus-engine.js    shared abacus engine (rods, beads, animation)
+assets/js/abacus-ops.js       abacus addition and subtraction algorithms
+assets/js/abacus-app.js       shared abacus page: input, run, log, result
+assets/js/abacus-strings.js   abacus texts
+devices/antikythera/          Antikythera mechanism: astro.js (astronomy and cycles), dials.js (dials), gears.js (gears), app.js
+devices/roman-abacus/         Roman abacus: roman.js (drawing, columns, Roman numerals)
+devices/suanpan/              suanpan: suanpan.js
+devices/napier/               Napier's bones: napier.js
+devices/slide-rule/           slide rule: machine.js (scales and drawing), app.js (operations and page)
+devices/pascaline/            Pascaline: machine.js, operations.js, app.js
+devices/leibniz/              Leibniz stepped reckoner: machine.js (drawing and mechanics), app.js (algorithms and page)
+devices/jacquard/             Jacquard loom: machine.js (drawing and loom cycle), app.js (patterns, editor, card chain and page)
+devices/thomas/               Thomas arithmometer: machine.js (drawing and mechanics), app.js (algorithms and page)
+devices/difference-engine/    Babbage's Difference Engine: machine.js (drawing and mechanics), app.js (algorithm and page)
+devices/analytical-engine/    Babbage's Analytical Engine: machine.js (drawing and animation), app.js (card interpreter and page)
+devices/odhner/               Odhner arithmometer: machine.js (drawing and mechanics), app.js (algorithms and page)
+devices/hollerith/            Hollerith tabulator: machine.js (drawing and mechanics), app.js (deck, punch and page)
+devices/turing/               Turing machine: machine.js (tape and drawing), app.js (programs and page)
+devices/zuse/                 Zuse machines: z3float.js (number format and arithmetic), machine.js (drawing), app.js (programs and page)
+devices/eniac/                ENIAC: machine.js (drawing, ring counters, cables), app.js (programs, plugboard and page)
+devices/edsac/                EDSAC: machine.js (machine and drawing), app.js (programs, assembler and page)
 ```
 
-В каждой папке устройства есть `index.html` и `strings.js` (тексты страницы на двух языках).
+Every device folder has `index.html`, `strings.js` (the page texts in both languages) and `quiz.js` (quiz questions).
 
-## Как добавить новое устройство
+Everything is plain HTML, CSS and JavaScript with no modules, no `fetch` and no external libraries, so the pages work straight from `file://`.
 
-1. Создайте папку `devices/<id>/` (удобно взять за образец похожее устройство).
-2. Добавьте тексты `dev.<id>.title`, `dev.<id>.inventor`, `dev.<id>.year`, `dev.<id>.desc` в `assets/js/common-strings.js`.
-3. Добавьте запись в `assets/js/devices.js`, и карточка появится в галерее. Если фото нет, вместо него показывается заглушка.
+## Adding a new device
 
-Все тексты задаются парами `en` / `ru` через `I18N.add({...})`, а в разметке подключаются атрибутом `data-i18n="ключ"`.
+1. Create a folder `devices/<id>/` (copying a similar device is the easiest start).
+2. Add the texts `dev.<id>.title`, `dev.<id>.inventor`, `dev.<id>.year`, `dev.<id>.desc` and the short timeline label `tl.<id>` to `assets/js/common-strings.js`.
+3. Add an entry to `assets/js/devices.js` (with `from`, `to` and `kind` for the timeline), and the card appears in the gallery. If there is no photo yet, a placeholder is shown.
+4. Optionally add `quiz.js` and load it together with `../../assets/js/quiz.js` at the end of the page to get a Quiz button.
 
-## Фотографии
+All texts are given as `en` / `ru` pairs with `I18N.add({...})` and used in the markup with the `data-i18n="key"` attribute.
 
-- Паскалина: David Monniaux, CC BY-SA 3.0, Wikimedia Commons.
-- Антикитерский механизм: Marsyas, CC BY 2.5, Wikimedia Commons.
-- Суаньпань (`abak.jpg`), палочки Непера (`Napier_Bones.jpg`): источник не установлен.
-- Римский абак (`Roman_abacus.jpg`): источник не установлен.
-- Логарифмическая линейка (`Slide_rule.jpg`): фото Aktron, CC BY 3.0, Wikimedia Commons (файл Logaritmické_pravítko.jpg).
-- Машина Лейбница (`Leibniz_Calculator.jpg`): Gottfried Wilhelm Leibniz Bibliothek – Niedersächsische Landesbibliothek, CC BY-SA 4.0, Wikimedia Commons (файл Leibniz_Calculator.jpg).
-- Жаккардовый станок (`Jacquard_loom.jpg`): Национальный музей Шотландии; фото Stephencdickson, CC BY-SA 4.0, Wikimedia Commons (файл A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg).
-- Арифмометр Томаса (`Arithmometer_1860.JPG`): MKFI, общественное достояние, Wikimedia Commons (файл Arithmometer_1860.JPG).
-- Разностная машина Бэббиджа (`Difference_Engine.jpg`): экземпляр в Музее истории компьютеров, фото Allan J. Cronin, CC BY-SA 3.0, Wikimedia Commons (файл Difference_engine.JPG).
-- Аналитическая машина (`Analytical_Engine.jpg`): пробная модель части машины, Лондонский музей науки; фото Bruno Barral (ByB), CC BY-SA 2.5, Wikimedia Commons (файл AnalyticalMachine_Babbage_London.jpg).
-- Арифмометр Однера (`Odhner.jpg`): FredN, CC BY-SA 4.0, Wikimedia Commons (файл Original_Odhner.jpg).
-- Табулятор Холлерита (`Hollerith_tabulator.webp`): реплика в Музее истории компьютеров, фото Adam Schuster, CC BY 2.0, Wikimedia Commons (файл HollerithMachine.CHM.jpg).
-- Машина Тьюринга (`Turing_machine_model.webp`): модель Майка Дэйви, фото Rocky Acosta, CC BY 3.0, Wikimedia Commons (файл Turing_Machine_Model_Davey_2012.jpg).
-- Машины Цузе (`Zuse_Z1_replica.webp`): реконструкция Z1, Немецкий технический музей, Берлин; фото Stahlkocher, CC BY-SA 3.0, Wikimedia Commons (файл Zuse_Z1.jpg).
-- ENIAC (`ENIAC.jpg`): фото армии США, общественное достояние, Wikimedia Commons (файл Eniac.jpg).
-- EDSAC (`EDSAC.jpg`): © Computer Laboratory, University of Cambridge, CC BY 2.0, Wikimedia Commons (файл EDSAC_(2).jpg).
+## Photographs
+
+- Pascaline: David Monniaux, CC BY-SA 3.0, Wikimedia Commons.
+- Antikythera mechanism: Marsyas, CC BY 2.5, Wikimedia Commons.
+- Suanpan (`abak.jpg`), Napier's bones (`Napier_Bones.jpg`): source not established.
+- Roman abacus (`Roman_abacus.jpg`): source not established.
+- Slide rule (`Slide_rule.jpg`): photo by Aktron, CC BY 3.0, Wikimedia Commons (file Logaritmické_pravítko.jpg).
+- Leibniz stepped reckoner (`Leibniz_Calculator.jpg`): Gottfried Wilhelm Leibniz Bibliothek – Niedersächsische Landesbibliothek, CC BY-SA 4.0, Wikimedia Commons (file Leibniz_Calculator.jpg).
+- Jacquard loom (`Jacquard_loom.jpg`): National Museum of Scotland; photo by Stephencdickson, CC BY-SA 4.0, Wikimedia Commons (file A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg).
+- Thomas arithmometer (`Arithmometer_1860.JPG`): MKFI, public domain, Wikimedia Commons (file Arithmometer_1860.JPG).
+- Babbage's Difference Engine (`Difference_Engine.jpg`): the machine at the Computer History Museum; photo by Allan J. Cronin, CC BY-SA 3.0, Wikimedia Commons (file Difference_engine.JPG).
+- Analytical Engine (`Analytical_Engine.jpg`): trial model of part of the engine, Science Museum, London; photo by Bruno Barral (ByB), CC BY-SA 2.5, Wikimedia Commons (file AnalyticalMachine_Babbage_London.jpg).
+- Odhner arithmometer (`Odhner.jpg`): FredN, CC BY-SA 4.0, Wikimedia Commons (file Original_Odhner.jpg).
+- Hollerith tabulating machine (`Hollerith_tabulator.webp`): replica at the Computer History Museum; photo by Adam Schuster, CC BY 2.0, Wikimedia Commons (file HollerithMachine.CHM.jpg).
+- Turing machine (`Turing_machine_model.webp`): model by Mike Davey; photo by Rocky Acosta, CC BY 3.0, Wikimedia Commons (file Turing_Machine_Model_Davey_2012.jpg).
+- Zuse machines (`Zuse_Z1_replica.webp`): Z1 reconstruction, German Museum of Technology, Berlin; photo by Stahlkocher, CC BY-SA 3.0, Wikimedia Commons (file Zuse_Z1.jpg).
+- ENIAC (`ENIAC.jpg`): U.S. Army photo, public domain, Wikimedia Commons (file Eniac.jpg).
+- EDSAC (`EDSAC.jpg`): © Computer Laboratory, University of Cambridge, CC BY 2.0, Wikimedia Commons (file EDSAC_(2).jpg).
